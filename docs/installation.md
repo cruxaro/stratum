@@ -9,7 +9,7 @@ Select the archive for the native platform:
 - `stratum-v0.1.0-linux-amd64.tar.gz` for Linux on x86-64.
 - `stratum-v0.1.0-darwin-arm64.tar.gz` for macOS on Apple silicon.
 
-When installing from a tagged release, download the selected archive and `SHA256SUMS` from that release. [GitHub releases](https://github.com/orivstelq/stratum/releases)
+Use this procedure if you have an original release archive and its checksum manifest. Build from the verified source tag using the next section if you need a fresh installation.
 
 From the download directory, set `target` to the appropriate value and run:
 
@@ -40,19 +40,15 @@ To uninstall, remove the binary from the location you chose. The example command
 
 ## Go source installation
 
-Use Go 1.27.4 or later. From a checkout of the desired revision:
+Use Go 1.27.4 or later. Sign in to GitHub CLI with access to the private repository. To install the original v0.1.0 source:
 
 ```sh
+gh repo clone cruxaro/stratum -- --branch v0.1.0
+cd stratum
 go install -trimpath ./cmd/stratum
 ```
 
 The binary is written to `GOBIN` if configured, or the first Go workspace entry's `bin` directory. Remove that installed binary to uninstall.
-
-Given an existing tag, use the module path and version:
-
-```sh
-go install github.com/orivstelq/stratum/cmd/stratum@v0.1.0
-```
 
 `--version` prints the build version and commit when available. Source builds can show `devel`, a `-dirty` commit suffix, or `unknown` when the build has no commit metadata.
 
