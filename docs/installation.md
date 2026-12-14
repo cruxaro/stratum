@@ -40,10 +40,10 @@ To uninstall, remove the binary from the location you chose. The example command
 
 ## Go source installation
 
-Use Go 1.27.4 or later. Sign in to GitHub CLI with access to the private repository. To install the original v0.1.0 source:
+Use Go 1.27.4 or later. To install the original v0.1.0 source:
 
 ```sh
-gh repo clone cruxaro/stratum -- --branch v0.1.0
+git clone --branch v0.1.0 https://github.com/cruxaro/stratum.git
 cd stratum
 go install -trimpath ./cmd/stratum
 ```
